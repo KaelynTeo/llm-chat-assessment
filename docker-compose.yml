@@ -1,0 +1,15 @@
+services:
+  chat:
+    build: .
+    image: llm-chat-assessment
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_PROVIDER=anthropic
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      - chat-data:/data
+    restart: unless-stopped
+
+volumes:
+  chat-data:
